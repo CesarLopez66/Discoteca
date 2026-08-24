@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Solaz Spa & Bienestar — Frontend (demo)
 
-## Getting Started
+Sitio de Solaz Spa & Bienestar construido con Next.js 14 (App Router) y
+Tailwind CSS. Esta rama (`frontend`) contiene **únicamente el frontend**,
+exportado como sitio estático para publicarse en GitHub Pages.
 
-First, run the development server:
+No hay backend real conectado: la reserva y el alta al newsletter están
+**simuladas** (se valida el formulario, se simula una latencia de red y se
+muestra una confirmación), usando los datos mockeados de `data/`.
+
+## Páginas
+
+- `/` — Home: hero, historia, espacios, tratamientos destacados, testimonios y ubicación.
+- `/tratamientos` — Catálogo completo con filtro por categoría.
+- `/reserva` — Formulario de reserva con confirmación simulada.
+
+## Desarrollo local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrí [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build estático (GitHub Pages)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+GITHUB_PAGES=true npm run build
+```
 
-## Learn More
+Esto genera el sitio estático en `out/` con el `basePath` configurado para
+`/Discoteca` (nombre del repositorio). El deploy a GitHub Pages es
+automático vía GitHub Actions (`.github/workflows/deploy.yml`) en cada push
+a esta rama — solo hace falta habilitar Pages en el repo con la fuente
+**GitHub Actions** (Settings → Pages → Source).
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 14 + TypeScript
+- Tailwind CSS + `tailwindcss-animate`
+- Radix UI (dialog, select, popover, label)
+- React Hook Form + Zod
+- Framer Motion, Lucide Icons

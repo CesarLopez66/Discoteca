@@ -4,7 +4,7 @@ export const reservationSchema = z.object({
   date: z.string().min(1, "Elegí una fecha"),
   time: z.string().min(1, "Elegí un horario"),
   partySize: z
-    .number({ invalid_type_error: "Indicá la cantidad de personas" })
+    .number({ error: "Indicá la cantidad de personas" })
     .min(1, "Mínimo 1 persona")
     .max(6, "Máximo 6 personas"),
   zoneId: z.string().min(1, "Elegí un espacio"),
