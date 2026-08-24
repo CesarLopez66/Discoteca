@@ -30,7 +30,7 @@ GITHUB_PAGES=true npm run build
 ```
 
 Esto genera el sitio estático en `out/` con el `basePath` configurado para
-`/Discoteca` (nombre del repositorio). El deploy a GitHub Pages es
+`/SPA` (nombre del repositorio). El deploy a GitHub Pages es
 automático vía GitHub Actions (`.github/workflows/deploy.yml`) en cada push
 a esta rama — solo hace falta habilitar Pages en el repo con la fuente
 **GitHub Actions** (Settings → Pages → Source).

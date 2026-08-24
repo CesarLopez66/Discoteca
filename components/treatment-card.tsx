@@ -8,7 +8,7 @@ export function TreatmentCard({ treatment }: { treatment: Treatment }) {
   const level = levelInfo(treatment.level);
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card/40 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
+    <div className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card/40 transition-all duration-500 hover:-translate-y-1 hover:border-sage/40 hover:shadow-lift">
       <div className="relative h-56 w-full overflow-hidden">
         <Image
           src={treatment.image}

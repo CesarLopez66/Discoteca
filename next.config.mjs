@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const isGithubPages = process.env.GITHUB_PAGES === "true";
-const repoName = "Discoteca";
+const repoName = "SPA";
 
 const nextConfig = {
   output: "export",

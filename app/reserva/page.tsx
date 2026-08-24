@@ -15,8 +15,8 @@ export default function ReservaPage() {
     <>
       <Navbar />
       <main className="pt-32 pb-24">
-        <div className="mx-auto max-w-3xl px-6">
-          <div className="text-center">
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="mx-auto max-w-2xl text-center">
             <p className="font-italic text-sm italic text-sage">Reservá tu lugar</p>
             <h1 className="mt-3 font-display text-4xl text-cream sm:text-5xl">
               Tu pausa te espera

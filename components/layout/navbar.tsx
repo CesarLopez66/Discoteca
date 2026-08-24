@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
@@ -18,6 +19,7 @@ const links = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -41,15 +43,25 @@ export function Navbar() {
         </Link>
 
         <div className="hidden items-center gap-10 md:flex">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm tracking-wide text-cream/85 transition-colors hover:text-sage"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {links.map((link) => {
+            const active =
+              link.href === "/" ? pathname === "/" : pathname.startsWith(link.href.split("#")[0]) && link.href.split("#")[0] !== "/";
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "relative text-sm tracking-wide transition-colors hover:text-sage",
+                  active ? "text-sage" : "text-cream/85"
+                )}
+              >
+                {link.label}
+                {active && (
+                  <span className="absolute -bottom-1.5 left-0 h-px w-full bg-sage" />
+                )}
+              </Link>
+            );
+          })}
         </div>
 
         <div className="hidden md:block">
